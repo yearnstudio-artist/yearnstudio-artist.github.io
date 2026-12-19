@@ -2,179 +2,743 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>YEARN STUDIO | استودیو موسیقی</title>
+  <title>YEARN STUDIO | استودیو موسیقی</title>
+  <meta name="description" content="YEARN STUDIO؛ دنیایی برای کشف موسیقی جدید، بیت‌های اختصاصی، عکاسی و ویدئو.">
+  <meta name="keywords" content="YEARN STUDIO, موسیقی, بیت, عکاسی, آهنگسازی, ترانه">
+  <meta name="theme-color" content="#080808">
 
-<meta name="description" content="YEARN STUDIO؛ دنیایی برای کشف موسیقی جدید، بیت‌های اختصاصی، عکاسی و ویدئو.">
-<meta name="keywords" content="YEARN STUDIO, موسیقی, بیت, عکاسی, فیلم و ویدئو">
-<meta name="author" content="YEARN STUDIO">
-<meta name="theme-color" content="#08090b">
+  <meta property="og:title" content="YEARN STUDIO">
+  <meta property="og:description" content="موسیقی، خلاقیت و دنیایی فراتر از صدا.">
+  <meta property="og:type" content="website">
 
-<meta property="og:title" content="YEARN STUDIO">
-<meta property="og:description" content="موسیقی، بیت، عکاسی و ویدئو در دنیای YEARN STUDIO">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://amiraliok1389-dev.github.io/yearn-studio/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<style>
-*{box-sizing:border-box}
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #111111;
+      --silver: #d7d7d7;
+      --muted: #858585;
+      --line: rgba(255,255,255,.12);
+    }
 
-body{
-margin:0;
-background:#08090b;
-color:#eee;
-font-family:Tahoma,Arial,sans-serif;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-header{
-padding:25px 8%;
-border-bottom:1px solid #333;
-direction:ltr;
-text-align:left;
-font-size:23px;
-font-weight:bold;
-letter-spacing:4px;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-header span{color:#999}
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Vazirmatn', sans-serif;
+      overflow-x: hidden;
+    }
 
-.hero{
-padding:110px 8%;
-background:linear-gradient(120deg,#08090b,#25282e);
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-.hero h1{
-font-size:clamp(48px,9vw,95px);
-margin:25px 0;
-color:#ddd;
-direction:ltr;
-text-align:right;
-letter-spacing:-3px;
-}
+    button {
+      font-family: inherit;
+    }
 
-.hero p{
-color:#aaa;
-line-height:2;
-font-size:17px;
-}
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
 
-.btn{
-display:inline-block;
-margin-top:25px;
-padding:15px 25px;
-border:1px solid #bbb;
-color:white;
-text-decoration:none;
-transition:.3s;
-}
+    /* HEADER */
 
-.btn:hover{
-background:#ddd;
-color:#08090b;
-}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,8,8,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
 
-section{padding:65px 8%}
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-h2{
-border-bottom:1px solid #333;
-padding-bottom:20px;
-font-size:25px;
-}
+    .logo {
+      direction: ltr;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #fff;
+      white-space: nowrap;
+    }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:18px;
-}
+    .logo span {
+      color: #999;
+    }
 
-.card{
-background:linear-gradient(145deg,#191c21,#101114);
-border:1px solid #303238;
-padding:30px;
-min-height:165px;
-transition:.3s;
-}
+    nav {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+    }
 
-.card:hover{
-border-color:#aaa;
-transform:translateY(-4px);
-}
+    nav a {
+      color: #aaa;
+      font-size: 13px;
+      transition: .3s;
+    }
 
-.card h3{color:#ddd}
+    nav a:hover {
+      color: white;
+    }
 
-.card p{
-color:#999;
-line-height:2;
-}
+    .menu-btn {
+      display: none;
+      background: none;
+      color: white;
+      border: 1px solid var(--line);
+      padding: 9px 13px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
 
-.english{
-direction:ltr;
-text-align:left;
-letter-spacing:2px;
-}
+    /* HERO */
 
-footer{
-padding:35px 8%;
-border-top:1px solid #333;
-color:#888;
-direction:ltr;
-text-align:left;
-letter-spacing:3px;
-}
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(170,170,170,.13), transparent 35%),
+        linear-gradient(115deg, #080808 35%, #151515 100%);
+      border-bottom: 1px solid var(--line);
+    }
 
-@media(max-width:650px){
-.grid{grid-template-columns:1fr}
-.hero{padding:80px 7%}
-section{padding:45px 7%}
-}
-</style>
+    .hero::after {
+      content: "YEARN";
+      position: absolute;
+      left: -20px;
+      bottom: -95px;
+      direction: ltr;
+      font-size: clamp(150px, 28vw, 370px);
+      font-weight: 900;
+      letter-spacing: -15px;
+      color: rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      direction: ltr;
+      text-align: right;
+      color: #aaa;
+      letter-spacing: 5px;
+      font-size: 11px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 8vw, 88px);
+      line-height: 1.2;
+      font-weight: 900;
+      direction: ltr;
+      text-align: right;
+      color: #eee;
+      letter-spacing: -3px;
+    }
+
+    .hero h1 span {
+      color: #858585;
+    }
+
+    .hero p {
+      color: #aaa;
+      max-width: 490px;
+      line-height: 2.2;
+      font-size: 15px;
+      margin: 25px 0 35px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 25px;
+      border: 1px solid #aaa;
+      font-size: 13px;
+      transition: .3s;
+      border-radius: 3px;
+    }
+
+    .btn.primary {
+      background: #e5e5e5;
+      color: #080808;
+      border-color: #e5e5e5;
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #fff;
+      color: #000;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 100px 0;
+      scroll-margin-top: 85px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 39px);
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 9px;
+    }
+
+    .english {
+      direction: ltr;
+      text-align: left;
+      color: #999;
+      letter-spacing: 4px;
+      font-size: 11px;
+    }
+
+    /* MUSIC */
+
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .music-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: .3s;
+      overflow: hidden;
+    }
+
+    .music-card:hover {
+      transform: translateY(-5px);
+      border-color: #777;
+    }
+
+    .cover {
+      aspect-ratio: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 40%, #555, transparent 38%),
+        linear-gradient(135deg, #292929, #090909);
+      color: rgba(255,255,255,.8);
+      font-size: 45px;
+      direction: ltr;
+      font-weight: 900;
+      letter-spacing: 5px;
+    }
+
+    .music-info {
+      padding: 20px;
+    }
+
+    .music-info h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .music-info p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .coming {
+      display: inline-block;
+      margin-top: 15px;
+      color: #aaa;
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      font-size: 10px;
+    }
+
+    /* BEATS */
+
+    .beats {
+      background: #101010;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .beat-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .beat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 10px;
+      border-bottom: 1px solid var(--line);
+      transition: .3s;
+    }
+
+    .beat:hover {
+      background: rgba(255,255,255,.035);
+      padding-right: 20px;
+    }
+
+    .beat h3 {
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .beat p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .beat-status {
+      color: #aaa;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* VISUAL SECTIONS */
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .visual-card {
+      min-height: 290px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      background:
+        linear-gradient(0deg, #080808 0%, transparent 85%),
+        radial-gradient(circle at 70% 25%, #555, transparent 40%),
+        #191919;
+      border: 1px solid var(--line);
+      transition: .3s;
+    }
+
+    .visual-card:hover {
+      border-color: #888;
+      transform: translateY(-4px);
+    }
+
+    .visual-card h3 {
+      font-size: 24px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .visual-card p {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+    /* STORIES */
+
+    .stories {
+      background: #101010;
+    }
+
+    .story-box {
+      border: 1px solid var(--line);
+      padding: 35px;
+      background: #151515;
+    }
+
+    .story-box h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .story-box p {
+      color: #aaa;
+      font-size: 14px;
+      line-height: 2.2;
+      max-width: 700px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 50px 0 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 30px;
+    }
+
+    .footer-description {
+      color: #888;
+      font-size: 12px;
+      margin-top: 12px;
+      line-height: 2;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .copyright {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      text-align: center;
+      color: #666;
+      font-size: 11px;
+      direction: ltr;
+      letter-spacing: 1px;
+    }
+
+    @media(max-width: 800px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        right: 0;
+        left: 0;
+        background: #101010;
+        border-bottom: 1px solid var(--line);
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .music-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 550px) {
+      .hero {
+        min-height: 570px;
+      }
+
+      .music-grid,
+      .visual-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .beat {
+        align-items: start;
+      }
+
+      .story-box {
+        padding: 23px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>YEARN <span>STUDIO</span></header>
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#home">YEARN <span>STUDIO</span></a>
 
-<div class="hero">
-<h1>YEARN STUDIO</h1>
-<p>به دنیای موسیقی، صدا و خلاقیت خوش آمدید.</p>
-<a class="btn" href="#discover">ورود به دنیای ما</a>
-</div>
+    <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
 
-<section id="discover">
-<h2>کشف کنید</h2>
+    <nav id="nav">
+      <a href="#home">خانه</a>
+      <a href="#music">موسیقی</a>
+      <a href="#beats">فروشگاه بیت</a>
+      <a href="#photography">PHOTOGRAPHY</a>
+      <a href="#video">فیلم و ویدئو</a>
+      <a href="#stories">داستان‌ها</a>
+    </nav>
+  </div>
+</header>
 
-<div class="grid">
+<main>
 
-<div class="card">
-<h3>موسیقی جدید</h3>
-<p>جدیدترین موسیقی‌ها و صداهای تازه را کشف کنید.</p>
-</div>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">WELCOME TO YEARN STUDIO</div>
 
-<div class="card">
-<h3>فروشگاه بیت</h3>
-<p>بیت‌های اختصاصی و حرفه‌ای را پیدا کنید.</p>
-</div>
+        <h1>YEARN<br><span>STUDIO.</span></h1>
 
-<div class="card">
-<h3 class="english">PHOTOGRAPHY</h3>
-<p>دنیای تصاویر و عکاسی را کشف کنید.</p>
-</div>
+        <p>
+          به دنیای موسیقی و خلاقیت خوش آمدید.
+          جایی برای کشف صداهای تازه، بیت‌های متفاوت،
+          تصویرهای خاص و داستان‌هایی که شنیده می‌شوند.
+        </p>
 
-<div class="card">
-<h3>فیلم و ویدئو</h3>
-<p>تماشای ویدئوها و آثار تصویری.</p>
-</div>
+        <div class="actions">
+          <a class="btn primary" href="#music">کشف موسیقی</a>
+          <a class="btn" href="#beats">مشاهده فروشگاه بیت</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="card">
-<h3>داستان‌ها و زندگی‌نامه‌ها</h3>
-<p>داستان‌ها و زندگی‌نامه‌های جذاب را بخوانید.</p>
-</div>
+  <section id="music">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2>موسیقی</h2>
+          <p>آهنگ‌ها و صداهای تازه در YEARN STUDIO</p>
+        </div>
+        <span class="english">NEW RELEASES</span>
+      </div>
 
-</div>
-</section>
+      <div class="music-grid">
+        <article class="music-card">
+          <div class="cover">YS / 01</div>
+          <div class="music-info">
+            <h3>انتشارهای جدید</h3>
+            <p>به‌زودی با موسیقی‌های تازه</p>
+            <span class="coming">به‌زودی</span>
+          </div>
+        </article>
 
-<footer>YEARN STUDIO</footer>
+        <article class="music-card">
+          <div class="cover">YS / 02</div>
+          <div class="music-info">
+            <h3>آهنگسازی</h3>
+            <p>ملودی‌ها و قطعه‌های اختصاصی</p>
+            <span class="coming">به‌زودی</span>
+          </div>
+        </article>
+
+        <article class="music-card">
+          <div class="cover">YS / 03</div>
+          <div class="music-info">
+            <h3>ترانه و شعر</h3>
+            <p>کلمات، احساسات و روایت‌ها</p>
+            <span class="coming">به‌زودی</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="beats" id="beats">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2>فروشگاه بیت</h2>
+          <p>فضایی برای معرفی و عرضه بیت‌های موسیقی</p>
+        </div>
+        <span class="english">BEAT STORE</span>
+      </div>
+
+      <div class="beat-list">
+        <div class="beat">
+          <div>
+            <h3>Melancholy</h3>
+            <p>بیت احساسی · به‌زودی</p>
+          </div>
+          <span class="beat-status">در حال آماده‌سازی</span>
+        </div>
+
+        <div class="beat">
+          <div>
+            <h3>Midnight</h3>
+            <p>بیت مدرن · به‌زودی</p>
+          </div>
+          <span class="beat-status">در حال آماده‌سازی</span>
+        </div>
+
+        <div class="beat">
+          <div>
+            <h3>Dark Side</h3>
+            <p>بیت دارک · به‌زودی</p>
+          </div>
+          <span class="beat-status">در حال آماده‌سازی</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photography">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2>عکاسی</h2>
+          <p>نگاهی متفاوت به جهان از دریچه تصویر</p>
+        </div>
+        <span class="english">PHOTOGRAPHY</span>
+      </div>
+
+      <div class="visual-grid">
+        <a class="visual-card" href="#photography">
+          <h3>PORTRAIT</h3>
+          <p>تصویرهایی با هویت و داستان خاص</p>
+        </a>
+
+        <a class="visual-card" href="#photography">
+          <h3>CREATIVE</h3>
+          <p>ثبت لحظه‌ها با نگاهی متفاوت</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="beats">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2>فیلم و ویدئو</h2>
+          <p>تصویرهایی برای روایت داستان‌های متفاوت</p>
+        </div>
+        <span class="english">FILM & VIDEO</span>
+      </div>
+
+      <div class="visual-grid">
+        <div class="visual-card">
+          <h3>MUSIC VIDEO</h3>
+          <p>ویدئوهای موسیقی و پروژه‌های تصویری</p>
+        </div>
+
+        <div class="visual-card">
+          <h3>VISUAL STORIES</h3>
+          <p>روایت‌های تصویری و خلاقانه</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stories" id="stories">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2>داستان‌ها و زندگی‌نامه‌ها</h2>
+          <p>روایت مسیرها، تجربه‌ها و اتفاق‌های الهام‌بخش</p>
+        </div>
+        <span class="english">STORIES</span>
+      </div>
+
+      <div class="story-box">
+        <h3>هر صدا، یک داستان دارد.</h3>
+        <p>
+          موسیقی فقط شنیده نمی‌شود؛ گاهی داستان یک مسیر،
+          یک فکر یا یک احساس است. در این بخش قرار است
+          روایت‌ها و زندگی‌نامه‌های جذاب منتشر شوند.
+        </p>
+        <span class="coming">مطالب جدید به‌زودی</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="#home">YEARN <span>STUDIO</span></a>
+        <p class="footer-description">
+          دنیایی برای موسیقی، تصویر و روایت.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">خانه</a>
+        <a href="#music">موسیقی</a>
+        <a href="#beats">فروشگاه بیت</a>
+        <a href="#photography">PHOTOGRAPHY</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 YEARN STUDIO. ALL RIGHTS RESERVED.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('nav');
+
+  menuBtn.addEventListener('click', () => {
+    nav.classList.toggle('open');
+  });
+
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+    });
+  });
+</script>
 
 </body>
 </html>
