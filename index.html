@@ -1,30 +1,136 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YEARN STUDIO | استودیو موسیقی و هنر</title>
-<meta name="description" content="YEARN STUDIO؛ فضایی برای انتشار موسیقی، بیت، آثار هنری و معرفی استعدادهای تازه.">
-<meta name="keywords" content="YEARN STUDIO, موسیقی, بیت, استودیو موسیقی, هنرمندان">
+
+<title>YEARN STUDIO | استودیو موسیقی</title>
+
+<meta name="description" content="YEARN STUDIO؛ دنیایی برای کشف موسیقی جدید، بیت‌های اختصاصی، عکاسی و ویدئو.">
+<meta name="keywords" content="YEARN STUDIO, موسیقی, بیت, عکاسی, فیلم و ویدئو">
+<meta name="author" content="YEARN STUDIO">
+<meta name="theme-color" content="#08090b">
+
+<meta property="og:title" content="YEARN STUDIO">
+<meta property="og:description" content="موسیقی، بیت، عکاسی و ویدئو در دنیای YEARN STUDIO">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amiraliok1389-dev.github.io/yearn-studio/">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08090b;color:#eee;font-family:Tahoma,Arial,sans-serif}
-header{padding:25px 8%;border-bottom:1px solid #333;direction:ltr;text-align:left;font-size:23px;font-weight:bold;letter-spacing:4px}
+
+body{
+margin:0;
+background:#08090b;
+color:#eee;
+font-family:Tahoma,Arial,sans-serif;
+}
+
+header{
+padding:25px 8%;
+border-bottom:1px solid #333;
+direction:ltr;
+text-align:left;
+font-size:23px;
+font-weight:bold;
+letter-spacing:4px;
+}
+
 header span{color:#999}
-.hero{padding:100px 8%;background:linear-gradient(120deg,#08090b,#25282e)}
-.hero h1{font-size:clamp(48px,9vw,95px);margin:25px 0;color:#ddd;direction:ltr;text-align:right}
-.hero p{color:#aaa;line-height:2;font-size:17px}
-.btn{display:inline-block;margin-top:25px;padding:15px 25px;border:1px solid #bbb;color:white;text-decoration:none}
-section{padding:60px 8%}
-h2{border-bottom:1px solid #333;padding-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{background:#15171b;border:1px solid #303238;padding:30px;min-height:160px}
-.card p{color:#999;line-height:2}
-.english{direction:ltr;text-align:left;letter-spacing:2px}
-footer{padding:35px 8%;border-top:1px solid #333;color:#888;direction:ltr;text-align:left}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
+
+.hero{
+padding:110px 8%;
+background:linear-gradient(120deg,#08090b,#25282e);
+}
+
+.hero h1{
+font-size:clamp(48px,9vw,95px);
+margin:25px 0;
+color:#ddd;
+direction:ltr;
+text-align:right;
+letter-spacing:-3px;
+}
+
+.hero p{
+color:#aaa;
+line-height:2;
+font-size:17px;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:15px 25px;
+border:1px solid #bbb;
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+.btn:hover{
+background:#ddd;
+color:#08090b;
+}
+
+section{padding:65px 8%}
+
+h2{
+border-bottom:1px solid #333;
+padding-bottom:20px;
+font-size:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+.card{
+background:linear-gradient(145deg,#191c21,#101114);
+border:1px solid #303238;
+padding:30px;
+min-height:165px;
+transition:.3s;
+}
+
+.card:hover{
+border-color:#aaa;
+transform:translateY(-4px);
+}
+
+.card h3{color:#ddd}
+
+.card p{
+color:#999;
+line-height:2;
+}
+
+.english{
+direction:ltr;
+text-align:left;
+letter-spacing:2px;
+}
+
+footer{
+padding:35px 8%;
+border-top:1px solid #333;
+color:#888;
+direction:ltr;
+text-align:left;
+letter-spacing:3px;
+}
+
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+.hero{padding:80px 7%}
+section{padding:45px 7%}
+}
 </style>
 </head>
+
 <body>
 
 <header>YEARN <span>STUDIO</span></header>
@@ -37,27 +143,34 @@ footer{padding:35px 8%;border-top:1px solid #333;color:#888;direction:ltr;text-a
 
 <section id="discover">
 <h2>کشف کنید</h2>
+
 <div class="grid">
+
 <div class="card">
 <h3>موسیقی جدید</h3>
-<p>جدیدترین آثار موسیقی را کشف کنید.</p>
+<p>جدیدترین موسیقی‌ها و صداهای تازه را کشف کنید.</p>
 </div>
+
 <div class="card">
 <h3>فروشگاه بیت</h3>
 <p>بیت‌های اختصاصی و حرفه‌ای را پیدا کنید.</p>
 </div>
+
 <div class="card">
 <h3 class="english">PHOTOGRAPHY</h3>
-<p>دنیای تصاویر و هنر عکاسی.</p>
+<p>دنیای تصاویر و عکاسی را کشف کنید.</p>
 </div>
+
 <div class="card">
 <h3>فیلم و ویدئو</h3>
-<p>تماشای آثار تصویری و ویدئوهای خلاقانه.</p>
+<p>تماشای ویدئوها و آثار تصویری.</p>
 </div>
+
 <div class="card">
 <h3>داستان‌ها و زندگی‌نامه‌ها</h3>
-<p>داستان‌ها و مسیرهای خلاقانه را بخوانید.</p>
+<p>داستان‌ها و زندگی‌نامه‌های جذاب را بخوانید.</p>
 </div>
+
 </div>
 </section>
 
